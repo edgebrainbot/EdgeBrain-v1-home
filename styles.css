@@ -250,6 +250,9 @@ figcaption {
 }
 
 .open-world-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
   list-style-type: disc;
   padding-left: 24px;
 }
@@ -928,3 +931,4 @@ main img {
     overflow-wrap: anywhere;
   }
 }
+

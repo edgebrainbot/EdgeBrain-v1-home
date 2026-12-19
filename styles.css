@@ -73,7 +73,7 @@ a:focus-visible,button:focus-visible {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(16 25 28 / 65%)
+  background: rgb(16 25 28 / 45%)
 }
 
 .hero-content {
@@ -237,6 +237,56 @@ figcaption {
 .teaser video {
   height: auto;
   aspect-ratio: auto;
+}
+
+#humanoid-robot .teaser,
+#humanoid .teaser {
+  margin-inline: 0;
+}
+
+.video-divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 32px 0 0;
+}
+
+.gain-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.gain-videos video {
+  height: auto;
+  aspect-ratio: auto;
+  background: transparent;
+}
+
+.gain-videos h4 {
+  text-align: center;
+}
+
+.learning-process-first {
+  position: relative;
+}
+
+.learning-process-first h4::after {
+  content: '⟶';
+  position: absolute;
+  left: calc(100% - 8px);
+  width: 36px;
+  text-align: center;
+  font-size: 1.5em;
+  font-weight: bold;
+  line-height: 1;
+  color: #a8a39a;
+}
+
+@media (max-width: 640px) {
+  .learning-process-first h4::after {
+    display: none;
+  }
 }
 
 /* 07. Method cards */
@@ -664,7 +714,7 @@ footer {
 /* Keep the title on one line with a viewport-scaled font size. */
 .hero h1 {
   white-space: nowrap;
-  font-size: clamp(10px, 3.5vw, 56px);
+  font-size: clamp(10px, 4vw, 64px);
   letter-spacing: -0.03em;
 }
 
@@ -865,7 +915,7 @@ main img {
 
   .hero h1 {
     white-space: normal;
-    font-size: clamp(28px, 4.5vw, 46px);
+    font-size: clamp(32px, 5vw, 52px);
     line-height: 1.15;
     overflow-wrap: anywhere;
   }
@@ -932,3 +982,34 @@ main img {
   }
 }
 
+
+
+/* 14. Visual refresh */
+main { max-width: 1100px; }
+section { padding: 64px 0; }
+section h2 { text-decoration: none; margin-bottom: 32px; }
+section h3 { line-height: 1.4; margin-top: 36px; }
+#original-baseline > h2 { white-space: normal; overflow-wrap: normal; }
+.method { gap: 12px; border: 0; border-radius: 0; overflow: visible; }
+.method > div, .method > div + div { border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.method h3 { margin: 18px 0 8px; font-size: 21px; }
+.method p { margin: 0; color: #53616b; }
+.method span { font-weight: 700; }
+.table-scroll { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 0 12px; }
+.table-scroll-hint { color: var(--muted); font: 13px/1.5 system-ui, sans-serif; }
+td video, .across-environments-videos video, .gain-videos video { background: #e7e5df; }
+.across-environments-videos video, .gain-videos video { border-radius: 10px; }
+@media (max-width: 1390px) {
+  .toc, .toc.visible { position: sticky; z-index: 5; top: 0; left: auto; width: 100%; display: flex; align-items: center; gap: 0; overflow-x: auto; background: rgb(253 250 244 / 97%); border-bottom: 1px solid var(--line); padding: 0 16px; scrollbar-width: thin; }
+  .toc strong { margin: 0 14px 0 0; flex: none; color: var(--ink); }
+  .toc a { flex: none; white-space: nowrap; padding: 14px 12px; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc a.active { border-bottom-color: var(--accent); }
+  html { scroll-padding-top: 60px; }
+}
+@media (max-width: 650px) {
+  section { padding: 44px 0; }
+  section h2 { margin-bottom: 24px; }
+  .open-world-points { grid-template-columns: 1fr; }
+  .open-world-points li { margin: 6px 0; }
+  .table-scroll-hint { display: block; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--button); }
+}

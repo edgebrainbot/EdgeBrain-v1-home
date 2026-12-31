@@ -196,7 +196,7 @@ section {
 }
 
 .toc a.toc-subsection {
-  margin-left: 18px !important;
+  margin-left: 0 !important;
   margin-right: 0;
   padding: 4px 4px 4px 10px !important;
   border-left: 2px solid var(--accent) !important;

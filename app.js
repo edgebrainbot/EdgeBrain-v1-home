@@ -147,12 +147,19 @@ if ('IntersectionObserver' in window) {
 } else videos.forEach(loadVideo);
 const toc = document.querySelector('.toc');
 const sections = [...document.querySelectorAll('main section')];
+const tocLinks = [...document.querySelectorAll('.toc a[href^="#"]')];
 function updateNavigation() {
   toc.classList.toggle('visible', scrollY > document.querySelector('.hero').offsetHeight - 80);
-  const current = sections.filter(s => s.getBoundingClientRect().top < innerHeight * .4).pop() || sections[0];
-  toc.querySelectorAll('a').forEach(a => {
-    const active = a.hash === '#' + current.id; a.classList.toggle('active',active);
-    if(active) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
+  const targets = tocLinks
+    .map(link => ({ link, target: document.querySelector(link.hash) }))
+    .filter(item => item.target)
+    .filter(item => item.target.getBoundingClientRect().top < innerHeight * .4);
+  const current = targets.pop();
+  tocLinks.forEach(link => {
+    const active = current && link === current.link;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
 }
 addEventListener('scroll',updateNavigation,{passive:true}); addEventListener('resize',updateNavigation);updateNavigation();

@@ -46,6 +46,9 @@ function makeVideo(item) {
   video.dataset.src = item.local ? new URL(item.src, document.baseURI).href : url(item.src);
   video.width = 640;
   video.height = 360;
+  video.classList.add('video-loading');
+  video.addEventListener('loadeddata', () => video.classList.remove('video-loading'), {once: true});
+  video.addEventListener('error', () => video.classList.remove('video-loading'), {once: true});
   if (item.poster) video.poster = url(item.poster);
   video.muted = true; video.loop = item.loop === true; video.playsInline = true;
   video.controls = true; video.preload = 'none';
@@ -133,7 +136,10 @@ document.querySelectorAll('.carousel').forEach(container => {
 function loadVideo(video) { if (!video.src) { video.src = video.dataset.src; video.load(); } }
 const videos = [...document.querySelectorAll('video[data-src]')];
 document.querySelectorAll('video').forEach(video => {
+  if (!video.classList.contains('video-loading') && video.dataset.src) video.classList.add('video-loading');
   video.setAttribute('controlsList', 'nodownload');
+  video.addEventListener('loadeddata', () => video.classList.remove('video-loading'), {once: true});
+  video.addEventListener('error', () => video.classList.remove('video-loading'), {once: true});
   video.addEventListener('contextmenu', event => event.preventDefault());
 });
 if ('IntersectionObserver' in window) {

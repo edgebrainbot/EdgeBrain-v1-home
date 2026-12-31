@@ -1066,3 +1066,24 @@ td video, .across-environments-videos video, .gain-videos video { background: #e
   .open-world-points li { margin: 6px 0; }
   .table-scroll-hint { display: block; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--button); }
 }
+
+video.video-loading {
+  opacity: 0;
+  background:
+    linear-gradient(90deg, rgb(231 229 223 / 55%) 25%, rgb(255 255 255 / 75%) 50%, rgb(231 229 223 / 55%) 75%) 0 0 / 200% 100%,
+    var(--video-background);
+  animation: video-loading-sheen 1.4s linear infinite;
+}
+
+video:not(.video-loading) {
+  opacity: 1;
+  transition: opacity .18s ease;
+}
+
+video.video-loading::-webkit-media-controls {
+  opacity: 0;
+}
+
+@keyframes video-loading-sheen {
+  to { background-position: -200% 0, 0 0; }
+}

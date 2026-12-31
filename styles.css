@@ -52,7 +52,7 @@ a:focus-visible,button:focus-visible {
   width: 95%;
   margin-inline: auto;
   min-height: 0;
-  aspect-ratio: calc(var(--hero-video-ratio, 2.333333) * 1.5);
+  aspect-ratio: 7 / 3;
   display: grid;
   place-items: center;
   text-align: center;
@@ -712,7 +712,9 @@ footer {
   }
 
   .hero {
-    min-height: 0
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 7 / 3;
   }
 
   .hero-content {
@@ -975,8 +977,8 @@ main img {
 @media (max-width: 650px) {
   .hero {
     width: 100%;
-    min-height: 320px;
-    aspect-ratio: auto;
+    min-height: 0;
+    aspect-ratio: 7 / 3;
   }
 
   .hero > .hero-background {
@@ -1073,4 +1075,82 @@ td video, .across-environments-videos video, .gain-videos video { background: #e
   .open-world-points { grid-template-columns: 1fr; }
   .open-world-points li { margin: 6px 0; }
   .table-scroll-hint { display: block; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--button); }
+}
+
+#baseline-repeat .teaser,
+#baseline-repeat .teaser video {
+  max-width: 560px;
+}
+
+#baseline-repeat .teaser video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+#runtime-learning-clutter + .teaser,
+#runtime-learning-clutter + .teaser video {
+  max-width: 560px;
+}
+
+#runtime-learning-clutter + .teaser video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+
+#runtime-learning-process + .learning-process-videos,
+#runtime-learning-process + .learning-process-videos video {
+  max-width: none;
+}
+
+#runtime-learning-process + .learning-process-videos video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}
+
+#performance-gain + .gain-videos,
+#performance-gain + .gain-videos video {
+  max-width: none;
+}
+
+#performance-gain + .gain-videos video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+#baseline video,
+#switching-vs-blending video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+#across-environments video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+#off-road-navigation-comparisons ~ .table-scroll video,
+#original-baseline video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+#humanoid video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
 }

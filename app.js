@@ -35,10 +35,6 @@ if (!reducedMotion) {
   heroVideo.src = heroVideo.dataset.src;
   heroVideo.load();
 }
-heroVideo.addEventListener('loadedmetadata', () => {
-  // Keep the reserved Hero ratio stable to prevent first-load layout shifts.
-  heroVideo.parentElement.style.setProperty('--hero-video-ratio', '2.333333');
-});
 function url(path) { return new URL(path, new URL(MEDIA_BASE, location.href)).href; }
 function makeVideo(item) {
   const figure = document.createElement('figure');
@@ -87,6 +83,9 @@ function makeVideo(item) {
     figure.append(stats);
   }
   figure.append(video);
+  video.setAttribute('aria-label', item.title);
+  const caption = document.createElement('figcaption');
+  caption.textContent = item.captionText || item.title;
   if (item.captionBelow || (item.showCaption !== false && !['Ours', 'Model Predictive Shielding', 'Real-DRL', 'Neural Simplex', 'Dynamic Residual', 'Fixed Residual', 'Side view of skating on two legs', 'Back view of skating on two legs'].includes(item.title))) figure.append(caption);
   return figure;
 }
@@ -184,3 +183,10 @@ function updateNavigation() {
   });
 }
 addEventListener('scroll',updateNavigation,{passive:true}); addEventListener('resize',updateNavigation);updateNavigation();
+const humanoidVideos = document.querySelectorAll('#humanoid-robot video[data-src]');
+humanoidVideos.forEach(video => {
+  video.preload = 'metadata';
+  if (!video.src) {
+    video.src = video.dataset.src;
+  }
+});

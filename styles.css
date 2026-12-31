@@ -21,14 +21,16 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 30px
+  scroll-padding-top: 30px;
+  overflow-anchor: none;
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 18px/1.7 Georgia,'Times New Roman',serif
+  font: 18px/1.7 Georgia,'Times New Roman',serif;
+  overflow-anchor: none;
 }
 
 a {

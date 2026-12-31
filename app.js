@@ -51,7 +51,7 @@ function makeVideo(item) {
   video.addEventListener('error', () => video.classList.remove('video-loading'), {once: true});
   if (item.poster) video.poster = url(item.poster);
   video.muted = true; video.loop = item.loop === true; video.playsInline = true;
-  video.controls = true; video.preload = 'none';
+  video.controls = true; video.preload = 'metadata';
   video.setAttribute('aria-label', item.title);
   const caption = document.createElement('figcaption'); caption.textContent = item.captionText || item.title;
   video.addEventListener('error', () => {
@@ -133,12 +133,19 @@ document.querySelectorAll('.carousel').forEach(container => {
   }); container.append(track,controls);
 });
 // Loading and playback are separate: load near the viewport, play when visible.
-function loadVideo(video) { if (!video.src) { video.src = video.dataset.src; video.load(); } }
+function loadVideo(video) {
+  if (!video.src) {
+    video.preload = 'metadata';
+    video.src = video.dataset.src;
+    video.load();
+  }
+}
 const videos = [...document.querySelectorAll('video[data-src]')];
 document.querySelectorAll('video').forEach(video => {
   if (!video.width) video.width = 640;
   if (!video.height) video.height = 360;
   if (!video.classList.contains('video-loading') && video.dataset.src) video.classList.add('video-loading');
+  if (video.dataset.src) video.preload = 'metadata';
   video.setAttribute('controlsList', 'nodownload');
   video.addEventListener('loadedmetadata', () => {
     if (video.videoWidth && video.videoHeight) {

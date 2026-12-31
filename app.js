@@ -49,11 +49,12 @@ function makeVideo(item) {
   video.addEventListener('error', () => video.classList.remove('video-loading'), {once: true});
   if (item.poster) video.poster = url(item.poster);
   video.muted = true; video.loop = item.loop === true; video.playsInline = true;
-  video.controls = true; video.preload = 'none';
-  video.setAttribute('aria-label', item.title);
-  video.width = 640;
-  video.height = 360;
-  const caption = document.createElement('figcaption'); caption.textContent = item.captionText || item.title;
+  video.controls = true; video.preload = 'metadata';
+  video.addEventListener('loadedmetadata', () => {
+    if (video.videoWidth && video.videoHeight) {
+      video.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+    }
+  }, {once: true});
   video.addEventListener('error', () => {
     caption.textContent = item.title + '  -  Video unavailable. Check the URL or replace with a local file.';
     caption.classList.add('media-error');
@@ -139,14 +140,18 @@ document.querySelectorAll('.carousel').forEach(container => {
 // Loading and playback are separate: load near the viewport, play when visible.
 function loadVideo(video) {
   if (!video.src) {
-    video.preload = 'none';
+    video.preload = 'metadata';
     video.src = video.dataset.src;
   }
 }
 const videos = [...document.querySelectorAll('video[data-src]')];
 document.querySelectorAll('video').forEach(video => {
   if (!video.classList.contains('video-loading') && video.dataset.src) video.classList.add('video-loading');
-  video.addEventListener('loadedmetadata', () => video.classList.add('video-metadata-ready'), {once: true});
+  video.addEventListener('loadedmetadata', () => {
+    if (video.videoWidth && video.videoHeight) {
+      video.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+    }
+  }, {once: true});
   video.addEventListener('loadeddata', () => video.classList.remove('video-loading'), {once: true});
   video.addEventListener('error', () => video.classList.remove('video-loading'), {once: true});
   video.addEventListener('contextmenu', event => event.preventDefault());

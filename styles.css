@@ -242,7 +242,6 @@ video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   background: #e8e4db;
   object-fit: contain;
   border-radius: 12px

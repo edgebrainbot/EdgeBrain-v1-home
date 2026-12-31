@@ -50,7 +50,7 @@ a:focus-visible,button:focus-visible {
   width: 95%;
   margin-inline: auto;
   min-height: 0;
-  aspect-ratio: calc(var(--hero-video-ratio, 1.777778) * 1.5);
+  aspect-ratio: calc(var(--hero-video-ratio, 2.333333) * 1.5);
   display: grid;
   place-items: center;
   text-align: center;
@@ -581,6 +581,18 @@ td figure {
   font: 700 18px/1.4 Georgia,'Times New Roman',serif;
   text-align: center;
   color: var(--accent);
+}
+
+td video,
+.across-environments-videos video,
+.gain-videos video,
+.teaser video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--video-background);
 }
 
 td video {

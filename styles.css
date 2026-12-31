@@ -239,14 +239,12 @@ figure {
 video {
   display: block;
   width: 100%;
-  aspect-ratio: 16/9;
   background: #e8e4db;
   object-fit: contain;
   border-radius: 12px
 }
 
 video[data-src] {
-  aspect-ratio: 16 / 9;
   background: var(--video-background);
 }
 
@@ -595,7 +593,6 @@ td video,
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   object-fit: contain;
   background: var(--video-background);
 }
@@ -603,7 +600,6 @@ td video,
 td video {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   object-fit: contain;
   background: var(--video-background);
   border-radius: 7px;
@@ -624,7 +620,6 @@ td figcaption {
 }
 
 #original-baseline td video {
-  aspect-ratio: 16 / 9;
   object-fit: contain;
 }
 

@@ -91,10 +91,13 @@ function makeVideo(item) {
 const baselines = media.filter(x => x.group === 'comparison' || x.src.startsWith('Survey_videos/'));
 const skillNames = ['Ours', 'Model Predictive Shielding', 'Real-DRL', 'Neural Simplex', 'Dynamic Residual', 'Fixed Residual'];
 document.querySelectorAll('#comparison, #comparison-repeat').forEach(comparison => {
-comparison.querySelectorAll('.comparison-skeleton').forEach(row => row.remove());
+const skeletonRows = [...comparison.querySelectorAll('.comparison-skeleton')];
+let skeletonIndex = 0;
 for (let row = 0; row < skillNames.length; row++) {
   if (comparison.id === 'comparison-repeat' && skillNames[row] === 'Fixed Residual') continue;
-  const tr = document.createElement('tr');
+  const tr = skeletonRows[skeletonIndex++] || document.createElement('tr');
+  tr.replaceChildren();
+  tr.className = '';
   const ablationNames = ['Blending+Cognitive+Switching', 'Cognitive+Switching', 'Blending+Switching', 'Blending+Cognitive', 'Blending+Random'];
   const captionText = comparison.id === 'comparison-repeat'
     ? (ablationNames[row] || skillNames[row]) : skillNames[row];
@@ -114,7 +117,7 @@ for (let row = 0; row < skillNames.length; row++) {
     td.append(makeVideo({...videoItem, captionText, captionBelow: true}));
     tr.append(td);
   });
-  comparison.append(tr);
+  if (!tr.isConnected) comparison.append(tr);
 }
 });
 const groups = {skills:'LLM_Skills/',humanoid:'g1_skills/',hardware:'hw/'};

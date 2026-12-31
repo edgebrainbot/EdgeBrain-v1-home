@@ -49,8 +49,10 @@ function makeVideo(item) {
   video.addEventListener('error', () => video.classList.remove('video-loading'), {once: true});
   if (item.poster) video.poster = url(item.poster);
   video.muted = true; video.loop = item.loop === true; video.playsInline = true;
-  video.controls = true; video.preload = 'metadata';
+  video.controls = true; video.preload = 'none';
   video.setAttribute('aria-label', item.title);
+  video.width = 640;
+  video.height = 360;
   const caption = document.createElement('figcaption'); caption.textContent = item.captionText || item.title;
   video.addEventListener('error', () => {
     caption.textContent = item.title + '  -  Video unavailable. Check the URL or replace with a local file.';
@@ -137,9 +139,8 @@ document.querySelectorAll('.carousel').forEach(container => {
 // Loading and playback are separate: load near the viewport, play when visible.
 function loadVideo(video) {
   if (!video.src) {
-    video.preload = 'metadata';
+    video.preload = 'none';
     video.src = video.dataset.src;
-    video.load();
   }
 }
 const videos = [...document.querySelectorAll('video[data-src]')];

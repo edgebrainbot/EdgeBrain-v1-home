@@ -245,6 +245,11 @@ video {
   border-radius: 12px
 }
 
+video[data-src] {
+  aspect-ratio: 16 / 9;
+  background: var(--video-background);
+}
+
 figcaption {
   font: 12px/1.6 ui-monospace,monospace;
   padding: 12px 2px;
@@ -598,10 +603,10 @@ td video,
 td video {
   width: 100%;
   height: auto;
-  aspect-ratio: auto;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
-  background: transparent;
-  border-radius: 7px
+  background: var(--video-background);
+  border-radius: 7px;
 }
 
 td figcaption {

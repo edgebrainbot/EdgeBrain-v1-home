@@ -36,15 +36,16 @@ if (!reducedMotion) {
   heroVideo.load();
 }
 heroVideo.addEventListener('loadedmetadata', () => {
-  if (heroVideo.videoWidth && heroVideo.videoHeight) {
-    heroVideo.parentElement.style.setProperty('--hero-video-ratio', heroVideo.videoWidth / heroVideo.videoHeight);
-  }
+  // Keep the reserved Hero ratio stable to prevent first-load layout shifts.
+  heroVideo.parentElement.style.setProperty('--hero-video-ratio', '2.333333');
 });
 function url(path) { return new URL(path, new URL(MEDIA_BASE, location.href)).href; }
 function makeVideo(item) {
   const figure = document.createElement('figure');
   const video = document.createElement('video');
   video.dataset.src = item.local ? new URL(item.src, document.baseURI).href : url(item.src);
+  video.width = 640;
+  video.height = 360;
   if (item.poster) video.poster = url(item.poster);
   video.muted = true; video.loop = item.loop === true; video.playsInline = true;
   video.controls = true; video.preload = 'none';

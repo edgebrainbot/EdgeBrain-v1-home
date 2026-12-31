@@ -145,14 +145,7 @@ document.querySelectorAll('video').forEach(video => {
   if (!video.width) video.width = 640;
   if (!video.height) video.height = 360;
   if (!video.classList.contains('video-loading') && video.dataset.src) video.classList.add('video-loading');
-  if (video.dataset.src) video.preload = 'metadata';
-  video.setAttribute('controlsList', 'nodownload');
-  video.addEventListener('loadedmetadata', () => {
-    if (video.videoWidth && video.videoHeight) {
-      video.width = video.videoWidth;
-      video.height = video.videoHeight;
-    }
-  }, {once: true});
+  video.addEventListener('loadedmetadata', () => video.classList.add('video-metadata-ready'), {once: true});
   video.addEventListener('loadeddata', () => video.classList.remove('video-loading'), {once: true});
   video.addEventListener('error', () => video.classList.remove('video-loading'), {once: true});
   video.addEventListener('contextmenu', event => event.preventDefault());

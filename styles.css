@@ -240,7 +240,6 @@ video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   background: #e8e4db;
   object-fit: contain;
   border-radius: 12px
@@ -1029,7 +1028,19 @@ main img {
   margin-inline: 0;
 }
 
+#comparison tr,
+#comparison-repeat tr {
+  height: clamp(330px, 38vw, 480px);
+}
 
+.comparison-skeleton td {
+  height: clamp(330px, 38vw, 480px);
+  vertical-align: top;
+}
+
+.comparison-skeleton video {
+  visibility: hidden;
+}
 
 /* 14. Visual refresh */
 main { max-width: 1100px; }

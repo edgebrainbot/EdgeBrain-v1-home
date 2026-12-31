@@ -44,8 +44,6 @@ function makeVideo(item) {
   const figure = document.createElement('figure');
   const video = document.createElement('video');
   video.dataset.src = item.local ? new URL(item.src, document.baseURI).href : url(item.src);
-  video.width = 640;
-  video.height = 360;
   video.classList.add('video-loading');
   video.addEventListener('loadeddata', () => video.classList.remove('video-loading'), {once: true});
   video.addEventListener('error', () => video.classList.remove('video-loading'), {once: true});
@@ -93,6 +91,7 @@ function makeVideo(item) {
 const baselines = media.filter(x => x.group === 'comparison' || x.src.startsWith('Survey_videos/'));
 const skillNames = ['Ours', 'Model Predictive Shielding', 'Real-DRL', 'Neural Simplex', 'Dynamic Residual', 'Fixed Residual'];
 document.querySelectorAll('#comparison, #comparison-repeat').forEach(comparison => {
+comparison.querySelectorAll('.comparison-skeleton').forEach(row => row.remove());
 for (let row = 0; row < skillNames.length; row++) {
   if (comparison.id === 'comparison-repeat' && skillNames[row] === 'Fixed Residual') continue;
   const tr = document.createElement('tr');
@@ -142,8 +141,6 @@ function loadVideo(video) {
 }
 const videos = [...document.querySelectorAll('video[data-src]')];
 document.querySelectorAll('video').forEach(video => {
-  if (!video.width) video.width = 640;
-  if (!video.height) video.height = 360;
   if (!video.classList.contains('video-loading') && video.dataset.src) video.classList.add('video-loading');
   video.addEventListener('loadedmetadata', () => video.classList.add('video-metadata-ready'), {once: true});
   video.addEventListener('loadeddata', () => video.classList.remove('video-loading'), {once: true});

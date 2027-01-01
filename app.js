@@ -39,6 +39,8 @@ function url(path) { return new URL(path, new URL(MEDIA_BASE, location.href)).hr
 function makeVideo(item) {
   const figure = document.createElement('figure');
   const video = document.createElement('video');
+  video.setAttribute('width', '640');
+  video.setAttribute('height', '480');
   video.dataset.src = item.local ? new URL(item.src, document.baseURI).href : url(item.src);
   video.classList.add('video-loading');
   video.addEventListener('loadeddata', () => video.classList.remove('video-loading'), {once: true});
@@ -196,4 +198,37 @@ fixedVideoRatios.forEach(([selector, width, height]) => {
     video.setAttribute('width', String(width));
     video.setAttribute('height', String(height));
   });
+});
+const fixedImageSizes = {
+  'media/590725351-d7fc5080-ddd6-4ab1-8325-51bb40f616c3.png': [1626, 1444],
+  'media/open-world/env1.jpg': [1702, 1276],
+  'media/open-world/env2.jpg': [1279, 1706],
+  'media/open-world/env3.jpg': [1440, 1080],
+  'media/open-world/env4jpg.jpg': [1000, 600],
+  'media/open-world/env5.jpg': [1920, 1440],
+  'media/open-world/env6.jpg': [1440, 1085],
+  'media/open-world/env7.jpg': [1350, 900],
+  'media/nonlearning-navigation-pipeline.png': [1893, 742],
+  'media/learning-navigation-pipeline.png': [1708, 796],
+  'media/low-end-device.png': [1498, 2000],
+  'media/high-end-device.png': [2000, 1125],
+  'media/baseline-comparisons/actor-com.png': [1049, 899],
+  'media/baseline-comparisons/critic-com.png': [1049, 899],
+  'media/baseline-comparisons/reward-com.png': [1049, 899],
+  'media/ablation-comparisons/alaactor.png': [1155, 899],
+  'media/ablation-comparisons/alacritic.png': [1155, 899],
+  'media/ablation-comparisons/alareward.png': [1155, 899],
+  'media/re-ercom-actor.png': [2310, 1800],
+  'media/re-ercom-critic.png': [2310, 1800],
+  'media/re-ercom-reward-tensorboard.png': [2310, 1800]
+};
+document.querySelectorAll('img').forEach(image => {
+  image.loading = 'eager';
+  image.decoding = 'sync';
+  const source = image.getAttribute('src')?.split('?')[0];
+  const size = fixedImageSizes[source];
+  if (size) {
+    image.setAttribute('width', String(size[0]));
+    image.setAttribute('height', String(size[1]));
+  }
 });

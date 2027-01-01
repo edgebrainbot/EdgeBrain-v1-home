@@ -4,15 +4,15 @@
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>EdgeBrain 1.0: On-Device Runtime Learning</title>
-  <link rel="stylesheet" href="styles.css?v=section-9-16-9">
+  <link rel="stylesheet" href="styles.css?v=fixed-media-all-1">
   <script src="media-data.js?v=learning-faults-two-videos-1" defer>
 </script>
-<script src="app.js?v=hero-native-7-3" defer>
+<script src="app.js?v=fixed-media-all-1" defer>
 </script>
 </head>
 <body>
 <header class="hero">
-  <video controlslist="nodownload" class="hero-background" data-src="media/backgroundvideo.mp4" loop playsinline preload="auto" aria-hidden="true"></video>
+  <video controlslist="nodownload" class="hero-background" data-src="media/backgroundvideo.mp4" width="1920" height="1080" loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="hero-content">
     <h1>EdgeBrain 1.0: On-Device Runtime Learning</h1>
     <p class="subtitle">Human-like Learning in Physical Open World</p>
@@ -49,22 +49,22 @@
 <div class="environment-window" tabindex="0" role="region" aria-label="Physical open world environments">
 <div class="environment-track">
 <div class="environment-group">
-<img src="media/open-world/env1.jpg" alt="Green forest floor" loading="lazy" decoding="async">
-<img src="media/open-world/env2.jpg" alt="Woodland stream with fallen trees" loading="lazy" decoding="async">
-<img src="media/open-world/env3.jpg" alt="Snow-covered forest" loading="lazy" decoding="async">
-<img src="media/open-world/env4jpg.jpg" alt="Collapsed mountain road" loading="lazy" decoding="async">
-<img src="media/open-world/env5.jpg" alt="Smoke in a burned forest" loading="lazy" decoding="async">
-<img src="media/open-world/env6.jpg" alt="Forest fire" loading="lazy" decoding="async">
-<img src="media/open-world/env7.jpg" alt="Rocky Martian terrain" loading="lazy" decoding="async">
+<img src="media/open-world/env1.jpg" alt="Green forest floor" width="1702" height="1276" loading="eager" decoding="sync">
+<img src="media/open-world/env2.jpg" alt="Woodland stream with fallen trees" width="1279" height="1706" loading="eager" decoding="sync">
+<img src="media/open-world/env3.jpg" alt="Snow-covered forest" width="1440" height="1080" loading="eager" decoding="sync">
+<img src="media/open-world/env4jpg.jpg" alt="Collapsed mountain road" width="1000" height="600" loading="eager" decoding="sync">
+<img src="media/open-world/env5.jpg" alt="Smoke in a burned forest" width="1920" height="1440" loading="eager" decoding="sync">
+<img src="media/open-world/env6.jpg" alt="Forest fire" width="1440" height="1085" loading="eager" decoding="sync">
+<img src="media/open-world/env7.jpg" alt="Rocky Martian terrain" width="1350" height="900" loading="eager" decoding="sync">
 </div>
 <div class="environment-group" aria-hidden="true">
-<img src="media/open-world/env1.jpg" alt="" loading="lazy" decoding="async">
-<img src="media/open-world/env2.jpg" alt="" loading="lazy" decoding="async">
-<img src="media/open-world/env3.jpg" alt="" loading="lazy" decoding="async">
-<img src="media/open-world/env4jpg.jpg" alt="" loading="lazy" decoding="async">
-<img src="media/open-world/env5.jpg" alt="" loading="lazy" decoding="async">
-<img src="media/open-world/env6.jpg" alt="" loading="lazy" decoding="async">
-<img src="media/open-world/env7.jpg" alt="" loading="lazy" decoding="async">
+<img src="media/open-world/env1.jpg" alt="" width="1702" height="1276" loading="eager" decoding="sync">
+<img src="media/open-world/env2.jpg" alt="" width="1279" height="1706" loading="eager" decoding="sync">
+<img src="media/open-world/env3.jpg" alt="" width="1440" height="1080" loading="eager" decoding="sync">
+<img src="media/open-world/env4jpg.jpg" alt="" width="1000" height="600" loading="eager" decoding="sync">
+<img src="media/open-world/env5.jpg" alt="" width="1920" height="1440" loading="eager" decoding="sync">
+<img src="media/open-world/env6.jpg" alt="" width="1440" height="1085" loading="eager" decoding="sync">
+<img src="media/open-world/env7.jpg" alt="" width="1350" height="900" loading="eager" decoding="sync">
 </div>
 </div>
 </div>
@@ -108,8 +108,8 @@
 <h2>3 / Learning Aim: Super Performance on Low-End Devices</h2>
 <h3 id="navigation-pipeline-differences">3.1 / Navigation Pipeline Differences:</h3>
 <div class="navigation-pipelines">
-  <figure><img src="media/nonlearning-navigation-pipeline.png" width="1893" height="742" alt="Non-learning navigation pipeline: SLAM, path and motion planning, and motion control, with assumptions and off-road failure modes." loading="eager"></figure>
-  <figure><img src="media/learning-navigation-pipeline.png" width="1708" height="796" alt="Learning navigation pipeline: visual inputs pass through neural networks to control commands, trained with rewards." loading="eager"></figure>
+  <figure><img src="media/nonlearning-navigation-pipeline.png" width="1893" height="742" alt="Non-learning navigation pipeline: SLAM, path and motion planning, and motion control, with assumptions and off-road failure modes." loading="eager" decoding="sync"></figure>
+  <figure><img src="media/learning-navigation-pipeline.png" width="1708" height="796" alt="Learning navigation pipeline: visual inputs pass through neural networks to control commands, trained with rewards." loading="eager" decoding="sync"></figure>
 </div>
 <h3 id="device-differences">3.2 / Device Differences:</h3>
 <div class="navigation-pipelines device-differences">
@@ -174,9 +174,9 @@
 </table>
 </div>
 <div class="baseline-comparison-images" aria-label="Baseline comparison charts">
-  <figure><a href="media/actor-com.pdf" target="_blank" rel="noopener"><img src="media/baseline-comparisons/actor-com.png" alt="Actor comparison chart" loading="lazy"></a></figure>
-  <figure><a href="media/critic-com.pdf" target="_blank" rel="noopener"><img src="media/baseline-comparisons/critic-com.png" alt="Critic comparison chart" loading="lazy"></a></figure>
-  <figure><a href="media/reward-com.pdf" target="_blank" rel="noopener"><img src="media/baseline-comparisons/reward-com.png" alt="Reward comparison chart" loading="lazy"></a></figure>
+  <figure><a href="media/actor-com.pdf" target="_blank" rel="noopener"><img src="media/baseline-comparisons/actor-com.png" width="1049" height="899" alt="Actor comparison chart" loading="eager" decoding="sync"></a></figure>
+  <figure><a href="media/critic-com.pdf" target="_blank" rel="noopener"><img src="media/baseline-comparisons/critic-com.png" width="1049" height="899" alt="Critic comparison chart" loading="eager" decoding="sync"></a></figure>
+  <figure><a href="media/reward-com.pdf" target="_blank" rel="noopener"><img src="media/baseline-comparisons/reward-com.png" width="1049" height="899" alt="Reward comparison chart" loading="eager" decoding="sync"></a></figure>
 </div>
 <hr class="video-divider">
 </section>
@@ -200,16 +200,16 @@
 </table>
 </div>
 <div class="ablation-comparison-images" aria-label="Ablation comparison charts">
-  <figure><a href="media/alaactor.pdf" target="_blank" rel="noopener"><img src="media/ablation-comparisons/alaactor.png" alt="Ablation actor comparison chart" loading="lazy"></a></figure>
-  <figure><a href="media/alacritic.pdf" target="_blank" rel="noopener"><img src="media/ablation-comparisons/alacritic.png" alt="Ablation critic comparison chart" loading="lazy"></a></figure>
-  <figure><a href="media/alareward.pdf" target="_blank" rel="noopener"><img src="media/ablation-comparisons/alareward.png" alt="Ablation reward comparison chart" loading="lazy"></a></figure>
+  <figure><a href="media/alaactor.pdf" target="_blank" rel="noopener"><img src="media/ablation-comparisons/alaactor.png" width="1155" height="899" alt="Ablation actor comparison chart" loading="eager" decoding="sync"></a></figure>
+  <figure><a href="media/alacritic.pdf" target="_blank" rel="noopener"><img src="media/ablation-comparisons/alacritic.png" width="1155" height="899" alt="Ablation critic comparison chart" loading="eager" decoding="sync"></a></figure>
+  <figure><a href="media/alareward.pdf" target="_blank" rel="noopener"><img src="media/ablation-comparisons/alareward.png" width="1155" height="899" alt="Ablation reward comparison chart" loading="eager" decoding="sync"></a></figure>
 </div>
 <hr class="video-divider">
 </section>
   <section id="baseline-repeat">
 <h2>7 / Switching Only v.s Blending Only</h2>
 <div class="teaser">
-<video src="media/vsvs.mp4" autoplay muted loop controls playsinline preload="metadata" aria-label="Switching Only versus Blending Only comparison"></video>
+<video src="media/vsvs.mp4" width="1080" height="1350" autoplay muted loop controls playsinline preload="metadata" aria-label="Switching Only versus Blending Only comparison"></video>
 </div>
 <hr class="video-divider">
 </section>
@@ -249,12 +249,12 @@
   <section id="humanoid">
 <h2>9 / Autonomous Vehicle: Simulated <strong>Lunar Terrain</strong></h2>
 <div class="teaser">
-<video src="media/veh.mp4" autoplay muted loop controls playsinline preload="metadata" aria-label="Off-road autonomous vehicle demonstration"></video>
+<video src="media/veh.mp4" width="1920" height="1080" autoplay muted loop controls playsinline preload="metadata" aria-label="Off-road autonomous vehicle demonstration"></video>
 </div>
 <div class="lunar-comparison-images" aria-label="Lunar terrain comparison charts">
-  <figure><a href="media/re-ercom-actor.png" target="_blank" rel="noopener"><img src="media/re-ercom-actor.png" alt="Lunar terrain actor comparison chart" loading="lazy"></a></figure>
-  <figure><a href="media/re-ercom-critic.png" target="_blank" rel="noopener"><img src="media/re-ercom-critic.png" alt="Lunar terrain critic comparison chart" loading="lazy"></a></figure>
-  <figure><a href="media/re-ercom-reward-tensorboard.png" target="_blank" rel="noopener"><img src="media/re-ercom-reward-tensorboard.png" alt="Lunar terrain reward TensorBoard chart" loading="lazy"></a></figure>
+  <figure><a href="media/re-ercom-actor.png" target="_blank" rel="noopener"><img src="media/re-ercom-actor.png" width="2310" height="1800" alt="Lunar terrain actor comparison chart" loading="eager" decoding="sync"></a></figure>
+  <figure><a href="media/re-ercom-critic.png" target="_blank" rel="noopener"><img src="media/re-ercom-critic.png" width="2310" height="1800" alt="Lunar terrain critic comparison chart" loading="eager" decoding="sync"></a></figure>
+  <figure><a href="media/re-ercom-reward-tensorboard.png" target="_blank" rel="noopener"><img src="media/re-ercom-reward-tensorboard.png" width="2310" height="1800" alt="Lunar terrain reward TensorBoard chart" loading="eager" decoding="sync"></a></figure>
 </div>
 </section>
   <section id="contact">

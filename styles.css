@@ -259,6 +259,29 @@ video {
 
 video[data-src] {
   background: var(--video-background);
+}
+
+.teaser video {
+  height: auto;
+}
+
+#baseline-repeat .teaser video {
+  aspect-ratio: 4 / 5;
+}
+
+#runtime-learning-clutter + .teaser video {
+  aspect-ratio: 9 / 16;
+}
+
+#performance-gain + .gain-videos video {
+  aspect-ratio: 4 / 5;
+}
+
+#runtime-learning-process + .gain-videos video {
+  aspect-ratio: 2 / 3;
+}
+
+#humanoid .teaser video {
   aspect-ratio: 16 / 9;
 }
 

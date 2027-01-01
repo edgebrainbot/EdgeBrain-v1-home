@@ -259,6 +259,7 @@ video {
 
 video[data-src] {
   background: var(--video-background);
+  aspect-ratio: 16 / 9;
 }
 
 figcaption {
@@ -277,6 +278,7 @@ figcaption {
 
 .teaser video {
   height: auto;
+  aspect-ratio: 16 / 9;
 }
 
 #humanoid-robot .teaser,

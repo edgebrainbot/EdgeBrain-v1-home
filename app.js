@@ -46,11 +46,6 @@ function makeVideo(item) {
   if (item.poster) video.poster = url(item.poster);
   video.muted = true; video.loop = item.loop === true; video.playsInline = true;
   video.controls = true; video.preload = 'metadata';
-  video.addEventListener('loadedmetadata', () => {
-    if (video.videoWidth && video.videoHeight) {
-      video.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
-    }
-  }, {once: true});
   video.addEventListener('error', () => {
     caption.textContent = item.title + '  -  Video unavailable. Check the URL or replace with a local file.';
     caption.classList.add('media-error');
@@ -146,11 +141,6 @@ function loadVideo(video) {
 const videos = [...document.querySelectorAll('video[data-src]')];
 document.querySelectorAll('video').forEach(video => {
   if (!video.classList.contains('video-loading') && video.dataset.src) video.classList.add('video-loading');
-  video.addEventListener('loadedmetadata', () => {
-    if (video.videoWidth && video.videoHeight) {
-      video.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
-    }
-  }, {once: true});
   video.addEventListener('loadeddata', () => video.classList.remove('video-loading'), {once: true});
   video.addEventListener('error', () => video.classList.remove('video-loading'), {once: true});
   video.addEventListener('contextmenu', event => event.preventDefault());

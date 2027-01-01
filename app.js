@@ -180,3 +180,20 @@ humanoidVideos.forEach(video => {
     video.src = video.dataset.src;
   }
 });
+const fixedVideoRatios = [
+  ['#baseline-repeat video', 1080, 1350],
+  ['#runtime-learning-clutter + .teaser video', 1080, 1920],
+  ['#performance-gain + .gain-videos video', 1080, 1350],
+  ['#runtime-learning-process + .gain-videos video', 1080, 1620],
+  ['#humanoid .teaser video', 1920, 1080],
+  ['#baseline video', 640, 480],
+  ['#switching-vs-blending video', 640, 480],
+  ['#original-baseline video', 640, 360],
+  ['#across-environments video', 640, 360]
+];
+fixedVideoRatios.forEach(([selector, width, height]) => {
+  document.querySelectorAll(selector).forEach(video => {
+    video.setAttribute('width', String(width));
+    video.setAttribute('height', String(height));
+  });
+});
